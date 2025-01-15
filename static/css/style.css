@@ -1,0 +1,249 @@
+/*************** General Styles ****************/
+body {
+    font-family: 'Muli', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    background-color: #f4f4f4;
+    transition: background 0.3s;
+}
+
+button {
+    background-color: #6096ba; 
+    color: white;
+    border: none; 
+    padding: 10px 20px; 
+    text-align: center; 
+    text-decoration: none;
+    display: inline-block; 
+    font-size: 16px; 
+    cursor: pointer; 
+    border-radius: 5px; 
+    transition: background-color 0.3s, transform 0.2s; 
+}
+
+button:hover {
+    background-color: #a3cef1; 
+    transform: scale(1.05); 
+}
+
+button:focus {
+    outline: none; 
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+}
+
+
+
+/***************** Sidebar ******************/
+.sidebar {
+    width: 20%;
+    height: 100%;
+    background: #274c77;
+    color: white;
+    transition: width 0.3s ease;
+}
+
+.sidebar h2 {
+    text-align: center;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.sidebar ul li {
+    text-align: center;
+}
+
+.sidebar ul li a {
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    display: block;
+}
+
+.sidebar ul li a:hover {
+    background: #a3cef1;
+    border-radius: 5px;
+}
+
+.sidebar.hidden {
+    display: none;
+}
+
+.text-cont {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+/**************** Toggle Button ***************/
+.toggle-btn {
+    display: none; 
+    position: absolute;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    top: 20px;
+    left: 10px;
+}
+
+.toggle-btn ul {
+    padding: 0;
+}
+
+.toggle-btn ul li {
+    list-style: none;
+}
+
+.line {
+    height: 2px;
+    background-color: #343a40;
+    margin-bottom: 3px;
+    width: 30px;
+}
+
+
+/************** Header **************/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #6096ba;
+    color: white;
+    padding: 15px;
+    min-height: 50px;
+}
+
+.heading {
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/********** Main Content ***********/
+.main-content {
+    width: 80%;
+    padding: 0 10px;
+}
+
+
+.main-content.full-width {
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.content   {
+    height: 100%;
+}
+
+
+
+/***************** Dashboard Cards *************/
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.status-card {
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+/**************** Edit Categoires ****************/
+
+.Add   {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.fields {
+    display: flex ;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.fields label{
+   width: 13%;
+}
+
+.fields input, textarea{
+    width: 50%;
+    padding: 10px;
+    font-family: 'Muli';
+    font-size: 14px;
+ }
+ 
+
+
+
+/* Media Queries */
+
+/* When screen width is 768px or less */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none; /* Hide sidebar by default */
+        width: 35%;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 0; /* Main content takes full width */
+    }
+
+    .toggle-btn {
+        display: block; /* Show toggle button */
+    }
+
+    .text-cont {
+        padding: 10px;
+    }
+}
+
+/* When screen width is 425px or less (mobile version) */
+@media (max-width: 425px) {
+    body {
+        font-size: 13px;
+    }
+
+    .sidebar {
+        width: 100%; /* Sidebar is hidden by default */
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        transition: width 0.3s ease;
+    }
+
+    .main-content {
+        width: 100%; /* Main content takes full width */
+    }
+
+    .toggle-btn {
+        z-index: 10;
+    }
+
+    /* When the sidebar is open */
+    .sidebar.open {
+        width: 100% !important; /* Sidebar takes full width */
+    }
+
+}

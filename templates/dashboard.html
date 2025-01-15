@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Bot Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;600&display=swap" rel="stylesheet">
+    <script defer src="{{ url_for('static', filename='js/functions.js') }}"></script>
+</head>
+<body>
+
+<div class="container">
+  <!-- Sidebar -->
+  <button class="toggle-btn" id="toggle-btn" onclick="toggleSidebar()">
+    <ul>
+        <li class="line"></li>
+        <li class="line"></li>
+        <li class="line"></li>
+    </ul>
+</button>
+  <div class="sidebar" id="sidebar">
+    <div class="text-cont">
+    <h2>Admin Panel</h2>
+    <ul>
+        <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li><a href="{{ url_for('edit') }}">Edit Categories</a></li>
+        <li><a href="{{ url_for('logout') }}" class="logout">Logout</a></li>
+    </ul>
+  </div>
+</div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="main-content">
+    <header>
+        <h1 class="heading">Dashboard</h1>
+    </header>
+
+    <section class="content">
+        <div class="card">
+            <div class="status-card">
+                <h1 style="font-weight: 700;">TELEGRAM BOT</h1>
+                <h3>Bot Status: <span id="bot-status">Checking...</span></h3>
+            </div>
+    
+            <h3>Bot API & Token</h3>
+            <p>Bot Token: <span id="bot-token">********</span> <button onclick="toggleToken()">Show</button></p>
+        </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>
