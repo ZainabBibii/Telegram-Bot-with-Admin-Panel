@@ -167,7 +167,7 @@ header {
 }
 
 .login-card input[type="text"], input[type="password"] {
-    width: 100%;
+    width: 80%;
     padding: 12px;
     margin: 8px 0;
     border: 1px solid #ccc;
@@ -335,7 +335,7 @@ header {
 
     .login-container{
         max-height: 50vh;
-        width: 50%;
+        width: 60%;
     }
 
     .login-card{
