@@ -3,13 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;600&display=swap" rel="stylesheet">
+    <script defer src="{{ url_for('static', filename='js/functions.js') }}"></script>
 </head>
 <body>
-    <h2>Login</h2>
-    <form method="POST">
-        <input type="text" name="username" placeholder="Username" required><br><br>
-        <input type="password" name="password" placeholder="Password" required><br><br>
-        <input type="submit" value="Login">
-    </form>
+    <div class="login-container">
+        <div class="login-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Telegram_logo_2019.svg" alt="Telegram Logo" class="logo">
+            <h2>Login to Telegram Bot Panel</h2>
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required><br><br>
+                <input type="password" name="password" placeholder="Password" required><br><br>
+                <input type="submit" value="Login" class="login-btn">
+            </form>
+        </div>
+    </div>
 </body>
 </html>
