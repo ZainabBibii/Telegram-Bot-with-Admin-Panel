@@ -5,13 +5,13 @@
     <title>Login</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="icon" href="/Test/img/telegram-icon.svg" type="image/svg">
+    <link rel="icon" href="{{ url_for('static', filename='img/telegram-icon.svg') }}" type="image/svg">
     <script defer src="{{ url_for('static', filename='js/functions.js') }}"></script>
 </head>
 <body>
     <div class="login-container">
         <div class="login-card">
-            <img src="/Test/img/telegram-icon 240.svg" alt="Telegram Logo" class="logo">
+            <img src="{{ url_for('static', filename='img/telegram-icon-240.svg') }}" alt="Telegram Logo" class="logo">
             <h2>Login to Telegram Bot Panel</h2>
             <form method="POST">
                 <input type="text" name="username" placeholder="Username" required><br><br>
