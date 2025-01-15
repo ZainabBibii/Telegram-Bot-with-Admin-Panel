@@ -333,4 +333,9 @@ header {
         font-size: 12px;
     }
 
+    .login-container{
+        max-height: 50vh;
+        width: 50%;
+    }
+
 }
