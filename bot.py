@@ -27,7 +27,7 @@ def create_language_keyboard():
 
 # Category selection keyboard function
 def create_category_keyboard(datajson):
-    # Extract unique categories from the list
+    # Extract unique categories from the list of dictionaries
     categories = list(set(item["category"] for item in datajson))
 
     return ReplyKeyboardMarkup(
@@ -36,14 +36,16 @@ def create_category_keyboard(datajson):
         resize_keyboard=True, one_time_keyboard=False
     )
 
-
 # Subcategory selection keyboard function
-def create_subcategory_keyboard(category, language="en"):
-    subcategories = data.get(category, {})
-    return ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text=subcategory)]
-                                         for subcategory in subcategories] +
-                               [[KeyboardButton(text="Return")]],
-                               resize_keyboard=True, one_time_keyboard=False)
+def create_subcategory_keyboard(category, datajson, language="en"):
+    # Find the subcategories for the selected category
+    subcategories = [item["subcategory"] for item in datajson if item["category"] == category]
+    
+    return ReplyKeyboardMarkup(
+        keyboard=[[KeyboardButton(text=subcategory)] for subcategory in subcategories] +
+                 [[KeyboardButton(text="Return")]],
+        resize_keyboard=True, one_time_keyboard=False
+    )
 
 # Command handler for /start
 @dp.message(Command("start"))
@@ -56,21 +58,21 @@ async def welcome(message: types.Message):
 async def language_selected(message: types.Message):
     language = "en" if message.text == "English" else "ru"
     greeting = f"You selected {message.text}. Please select a category:" if language == "en" else f"Вы выбрали {message.text}. Пожалуйста, выберите категорию:"
-    await message.answer(greeting, reply_markup=create_category_keyboard(language))
+    await message.answer(greeting, reply_markup=create_category_keyboard(data))
 
 # Category selection handler
-@dp.message(lambda message: message.text in data.keys())
+@dp.message(lambda message: message.text in [item["category"] for item in data])
 async def category_selected(message: types.Message):
     category = message.text
     language = "en"  # Default to English, modify if needed
     greeting = f"You selected {category}. Please choose a subcategory:" if language == "en" else f"Вы выбрали {category}. Пожалуйста, выберите подкатегорию:"
-    await message.answer(greeting, reply_markup=create_subcategory_keyboard(category, language))
+    await message.answer(greeting, reply_markup=create_subcategory_keyboard(category, data, language))
 
 # Subcategory selection handler
-@dp.message(lambda message: any(message.text in sub for sub in data.values()))
+@dp.message(lambda message: any(message.text in [item["subcategory"] for item in data] for item in data))
 async def subcategory_selected(message: types.Message):
-    for category, subcategories in data.items():
-        if message.text in subcategories:
+    for item in data:
+        if message.text == item["subcategory"]:
             subcategory = message.text
             greeting = f"You selected {subcategory}. Here is the information about the service."
             await message.answer(greeting)
@@ -80,7 +82,7 @@ async def subcategory_selected(message: types.Message):
 async def return_to_category(message: types.Message):
     language = "en"  # Default language
     greeting = "Returning to main menu. Please select a category:"
-    await message.answer(greeting, reply_markup=create_category_keyboard(language))
+    await message.answer(greeting, reply_markup=create_category_keyboard(data))
 
 # Start bot polling
 async def main():

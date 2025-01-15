@@ -1,12 +1,52 @@
 [
     {
-        "category": "me",
-        "subcategory": "g",
-        "subcategoryScript": "gbf"
+        "category": "Technology",
+        "subcategory": "AI",
+        "subcategoryScript": "artificial intelligence scripts"
     },
     {
-        "category": "gjv m",
-        "subcategory": "fvcmb",
-        "subcategoryScript": "dbvb ,"
+        "category": "Technology",
+        "subcategory": "Blockchain",
+        "subcategoryScript": "blockchain development scripts"
+    },
+    {
+        "category": "Health",
+        "subcategory": "Nutrition",
+        "subcategoryScript": "nutrition-related scripts"
+    },
+    {
+        "category": "Health",
+        "subcategory": "Fitness",
+        "subcategoryScript": "fitness and workout scripts"
+    },
+    {
+        "category": "Education",
+        "subcategory": "Mathematics",
+        "subcategoryScript": "math learning resources"
+    },
+    {
+        "category": "Education",
+        "subcategory": "Science",
+        "subcategoryScript": "science experiment scripts"
+    },
+    {
+        "category": "Travel",
+        "subcategory": "Destinations",
+        "subcategoryScript": "travel destination guides"
+    },
+    {
+        "category": "Travel",
+        "subcategory": "Tips",
+        "subcategoryScript": "travel tips and advice"
+    },
+    {
+        "category": "Entertainment",
+        "subcategory": "Movies",
+        "subcategoryScript": "movie scripts"
+    },
+    {
+        "category": "Entertainment",
+        "subcategory": "Music",
+        "subcategoryScript": "music tracks and playlists"
     }
 ]
