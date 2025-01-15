@@ -25,7 +25,7 @@ def create_language_keyboard():
         [KeyboardButton(text="Russian")],
     ], resize_keyboard=True, one_time_keyboard=True)
 
-# Category selection keyboard function
+ Category selection keyboard function
 def create_category_keyboard(language="en"):
     categories = data.keys() if language == "en" else data.keys()
     return ReplyKeyboardMarkup(keyboard=[[KeyboardButton(text=category)]
