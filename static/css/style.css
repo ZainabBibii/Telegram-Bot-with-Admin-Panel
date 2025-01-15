@@ -338,4 +338,13 @@ header {
         width: 50%;
     }
 
+    .login-card{
+        display: flex
+        ;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+    }
+
 }
