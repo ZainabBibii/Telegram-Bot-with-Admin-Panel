@@ -42,7 +42,104 @@ function updateBotStatus() {
     }, 1000);
 }
 
-// Load Data on Page Load
-window.onload = function() {
+// Load categories when the page is loaded
+async function loadCategories() {
+    const response = await fetch('/get_categories');
+    const categories = await response.json();
+    const categoryList = document.getElementById("category-list");
+    categoryList.innerHTML = '';
+
+    categories.forEach((category, index) => {
+        const categoryItem = document.createElement("div");
+        categoryItem.classList.add("category-item");
+
+        categoryItem.innerHTML = `
+            <div>
+                <div class="fields">
+                <label>Category</label>
+                <input type="text" value="${category.category}" id="category-${index}" />
+                </div>
+                <div class="fields">
+                    <label>Subcategory:</label>
+                    <input type="text" value="${category.subcategory}" id="subcategory-${index}" />
+                </div>
+                <div class="fields">
+                    <label>Subcategory Script:</label>
+                    <textarea id="subcategoryScript-${index}">${category.subcategoryScript}</textarea>
+                </div>
+                <button onclick="saveCategory(${index})">Save Changes</button>
+                <button onclick="deleteCategory(${index})">Delete</button>
+            </div>
+            <hr>
+        `;
+        categoryList.appendChild(categoryItem);
+    });
+}
+
+// Save changes to an existing category
+async function saveCategory(index) {
+    const categoryName = document.getElementById(`category-${index}`).value;
+    const subcategory = document.getElementById(`subcategory-${index}`).value;
+    const subcategoryScript = document.getElementById(`subcategoryScript-${index}`).value;
+
+    const response = await fetch('/edit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            category: categoryName, // Pass the updated category name
+            subcategory: subcategory,
+            subcategoryScript: subcategoryScript,
+            edit_index: index
+        }),
+    });
+
+    const result = await response.json();
+    alert(result.message);
+    loadCategories();  // Reload categories after editing
+}
+
+// Delete a category
+async function deleteCategory(index) {
+    const response = await fetch('/delete_category', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ index: index }),
+    });
+
+    const result = await response.json();
+    alert(result.message);
+    loadCategories();  // Reload categories after deleting
+}
+
+// Add a new category
+async function addCategory() {
+    const newCategory = document.getElementById("newCategory").value;
+    const newSubcategory = document.getElementById("newSubcategory").value;
+    const newScript = document.getElementById("newScript").value;
+
+    const response = await fetch('/edit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            category: newCategory,
+            subcategory: newSubcategory,
+            subcategoryScript: newScript,
+        }),
+    });
+
+    const result = await response.json();
+    alert(result.message);
+    loadCategories();  // Reload categories after adding
+}
+
+// Load the initial content when the page is loaded
+window.onload = async function () {
     updateBotStatus();
+    await loadCategories();
 };

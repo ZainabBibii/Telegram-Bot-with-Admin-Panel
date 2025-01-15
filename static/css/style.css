@@ -93,6 +93,10 @@ button:focus {
     left: 10px;
 }
 
+.toggle-btn:hover {
+    background-color: transparent !important;
+}
+
 .toggle-btn ul {
     padding: 0;
 }
@@ -302,6 +306,10 @@ header {
     /* When the sidebar is open */
     .sidebar.open {
         width: 100% !important; /* Sidebar takes full width */
+    }
+
+    .toggle-btn {
+        top: 8px
     }
 
 }
