@@ -6,6 +6,7 @@ body {
     display: flex;
     background-color: #f4f4f4;
     transition: background 0.3s;
+    min-height: 100vh;
 }
 
 button {
@@ -278,6 +279,7 @@ header {
 @media (max-width: 425px) {
     body {
         font-size: 13px;
+        min-height: 100vh;
     }
 
     .sidebar {
@@ -303,7 +305,7 @@ header {
     }
 
     .toggle-btn {
-        top: 8px
+        top: 12px
     }
 
     .fields {
