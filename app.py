@@ -1,14 +1,15 @@
-import json
+from flask import Flask, jsonify
 
-def save_data(data):
+app = Flask(__name__)
+
+@app.route("/check-data", methods=["GET"])
+def check_data():
     try:
-        with open("/tmp/data.json", "w") as f:
-            json.dump(data, f, indent=4)
-
-        # Read back to confirm
         with open("/tmp/data.json", "r") as f:
-            new_data = json.load(f)
-
-        print("✅ Data saved successfully:", new_data)
+            data = json.load(f)
+        return jsonify({"status": "success", "data": data})
     except Exception as e:
-        print(f"❌ Error saving data: {e}")
+        return jsonify({"status": "error", "message": str(e)})
+
+if __name__ == "__main__":
+    app.run(debug=True)
