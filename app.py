@@ -3,7 +3,7 @@ import json
 import os
 
 app = Flask(__name__)
-app.secret_key = "your_secret_key"
+app.secret_key = "your_secret_key"  # Make sure to use a strong secret key in production
 
 # Load data from JSON
 def load_data():
@@ -15,7 +15,7 @@ def load_data():
 
 # Save data to JSON
 def save_data(data):
-    with open("data.json", "w", encoding="utf-8") as f:
+    with open("/tmp/data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
 # Load initial data
@@ -26,7 +26,7 @@ def login():
     if request.method == "POST":
         username = request.form["username"]
         password = request.form["password"]
-        if username == "admin" and password == "password":
+        if username == "admin" and password == "password":  # Basic login check
             session["user"] = username
             return redirect(url_for("dashboard"))
     return render_template("login.html")
