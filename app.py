@@ -1,89 +1,13 @@
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify
-import json
 import os
 
+file_path = "data.json"
 
-app = Flask(__name__)
-app.secret_key = "your_secret_key"
-
-# Load data from JSON
-def load_data():
-    with open("data.json", "r", encoding="utf-8") as f:
-        return json.load(f)
-
-# Save data to JSON
-def save_data(data):
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4)
-
-data = load_data()
-
-@app.route("/", methods=["GET", "POST"])
-def login():
-    if request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-        if username == "admin" and password == "password":
-            session["user"] = username
-            return redirect(url_for("dashboard"))
-    return render_template("login.html")
-
-@app.route("/dashboard")
-def dashboard():
-    if "user" not in session:
-        return redirect(url_for("login"))
-    return render_template("dashboard.html", data=data)
-
-@app.route("/get_categories", methods=["GET"])
-def get_categories():
-    if "user" not in session:
-        return redirect(url_for("login"))
-    return jsonify(data)
-
-@app.route("/edit", methods=["GET", "POST"])
-def edit():
-    if "user" not in session:
-        return redirect(url_for("login"))
-    if request.method == "POST":
-        # Handle adding a new category or editing an existing one
-        category_data = request.json
-        edit_index = category_data.get("edit_index")
-
-        if edit_index is not None:  # Edit existing category
-            data[edit_index] = {
-                "category": category_data["category"],
-                "subcategory": category_data["subcategory"],
-                "subcategoryScript": category_data["subcategoryScript"]
-            }
-        else:  # Add new category
-            new_category = {
-                "category": category_data["category"],
-                "subcategory": category_data["subcategory"],
-                "subcategoryScript": category_data["subcategoryScript"]
-            }
-            data.append(new_category)
-
-        save_data(data)
-        return jsonify({"message": "Success"})
-
-    return render_template("edit.html", data=data)
-
-@app.route("/delete_category", methods=["POST"])
-def delete_category():
-    if "user" not in session:
-        return redirect(url_for("login"))
-    index = request.json.get("index")
-    if index is not None:
-        data.pop(index)
-        save_data(data)
-        return jsonify({"message": "Category deleted successfully"})
-    return jsonify({"message": "Category not found"})
-
-@app.route("/logout")
-def logout():
-    session.pop("user", None)
-    return redirect(url_for("login"))
-
-if __name__ == "__main__":
-    app.run(debug=False, host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
-
+# Check if file exists and is writable
+if os.path.exists(file_path):
+    print(f"✅ File {file_path} exists")
+    if os.access(file_path, os.W_OK):
+        print("✅ File is writable")
+    else:
+        print("❌ File is NOT writable")
+else:
+    print("❌ File does NOT exist")
