@@ -8,7 +8,7 @@ app.secret_key = "your_secret_key"
 # Load data from JSON
 def load_data():
     try:
-        with open("/tmp/data.json", "r", encoding="utf-8") as f:
+        with open("data.json", "r", encoding="utf-8") as f:
             return json.load(f)
     except (FileNotFoundError, json.JSONDecodeError):
         return []  # Return an empty list if the file doesn't exist or is corrupted

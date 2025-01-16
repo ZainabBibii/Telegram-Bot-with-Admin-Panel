@@ -4,7 +4,6 @@ from aiogram import Bot, Dispatcher, types
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 from aiogram.filters import Command
 import asyncio
-import os
 
 # Bot Token
 bot = Bot(token="8030073741:AAFP2hXhRpK895WOVvrzSnk_9MsxP-bN8Eg")
@@ -12,33 +11,11 @@ bot = Bot(token="8030073741:AAFP2hXhRpK895WOVvrzSnk_9MsxP-bN8Eg")
 # Creating the dispatcher
 dp = Dispatcher()
 
-# Set up logging
-logging.basicConfig(level=logging.INFO)
-
-# Load categories and scripts from JSON with error handling
+# Load categories and scripts from JSON
 def load_data():
-    data_file = "/tmp/data.json"
-    if os.path.exists(data_file):
-        try:
-            with open(data_file, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except json.JSONDecodeError:
-            logging.error(f"Error decoding JSON from {data_file}")
-            return []  # Return an empty list or handle accordingly
-    else:
-        logging.warning(f"{data_file} not found.")
-        # Create an empty JSON file if it doesn't exist
-        create_empty_data_file(data_file)
-        return []
+    with open("data.json", "r", encoding="utf-8") as f:
+        return json.load(f)
 
-def create_empty_data_file(data_file):
-    # Create a basic empty structure if the file doesn't exist
-    empty_data = []
-    with open(data_file, "w", encoding="utf-8") as f:
-        json.dump(empty_data, f, indent=4)
-    logging.info(f"Created empty {data_file}")
-
-# Load data
 data = load_data()
 
 # Language selection keyboard function
@@ -50,7 +27,9 @@ def create_language_keyboard():
 
 # Category selection keyboard function
 def create_category_keyboard(datajson):
+    # Extract unique categories from the list of dictionaries
     categories = list(set(item["category"] for item in datajson))
+
     return ReplyKeyboardMarkup(
         keyboard=[[KeyboardButton(text=category)] for category in categories] +
                  [[KeyboardButton(text="Return")]],
@@ -59,7 +38,9 @@ def create_category_keyboard(datajson):
 
 # Subcategory selection keyboard function
 def create_subcategory_keyboard(category, datajson, language="en"):
+    # Find the subcategories for the selected category
     subcategories = [item["subcategory"] for item in datajson if item["category"] == category]
+    
     return ReplyKeyboardMarkup(
         keyboard=[[KeyboardButton(text=subcategory)] for subcategory in subcategories] +
                  [[KeyboardButton(text="Return")]],
