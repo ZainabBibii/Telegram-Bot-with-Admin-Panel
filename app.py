@@ -1,13 +1,14 @@
-import os
+import json
 
-file_path = "data.json"
+def save_data(data):
+    try:
+        with open("/tmp/data.json", "w") as f:
+            json.dump(data, f, indent=4)
 
-# Check if file exists and is writable
-if os.path.exists(file_path):
-    print(f"✅ File {file_path} exists")
-    if os.access(file_path, os.W_OK):
-        print("✅ File is writable")
-    else:
-        print("❌ File is NOT writable")
-else:
-    print("❌ File does NOT exist")
+        # Read back to confirm
+        with open("/tmp/data.json", "r") as f:
+            new_data = json.load(f)
+
+        print("✅ Data saved successfully:", new_data)
+    except Exception as e:
+        print(f"❌ Error saving data: {e}")
