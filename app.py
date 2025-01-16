@@ -15,7 +15,7 @@ def load_data():
 
 # Save data to JSON
 def save_data(data):
-    with open("/tmp/data.json", "w", encoding="utf-8") as f:
+    with open("data.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)
 
 # Load initial data
