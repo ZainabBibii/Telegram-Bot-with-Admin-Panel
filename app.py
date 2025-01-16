@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = "your_secret_key"  # Use a strong secret key in production
 
 # Set up PostgreSQL connection using environment variables (in Railway or local environment)
-app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://postgres:kuLkFNDknBylOsEuMJtcwbZQNboYciaf@postgres.railway.internal:5432/railway')  # Replace with your actual DATABASE_URL or use local settings for testing
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'postgresql://postgres:kuLkFNDknBylOsEuMJtcwbZQNboYciaf@roundhouse.proxy.rlwy.net:58952/railway')  # Replace with your actual DATABASE_URL or use local settings for testing
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -142,6 +142,9 @@ def logout():
     session.pop("user", None)
     return redirect(url_for("login"))
 
+# Create database tables inside the application context
+with app.app_context():
+    db.create_all()
+
 if __name__ == "__main__":
-    db.create_all()  # This will create tables in the PostgreSQL database
     app.run(debug=True, host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
