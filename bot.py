@@ -13,7 +13,7 @@ bot = Bot(token="8030073741:AAFP2hXhRpK895WOVvrzSnk_9MsxP-bN8Eg")
 dp = Dispatcher()
 
 # Set up logging
-logging.basicConfig(level=logging.INFO)  # Set the level to INFO or DEBUG for more verbosity
+logging.basicConfig(level=logging.INFO)
 
 # Load categories and scripts from JSON with error handling
 def load_data():
@@ -24,19 +24,22 @@ def load_data():
                 return json.load(f)
         except json.JSONDecodeError:
             logging.error(f"Error decoding JSON from {data_file}")
-            return []  # Return an empty list or handle accordingly (e.g., retry, notify user)
+            return []  # Return an empty list or handle accordingly
     else:
         logging.warning(f"{data_file} not found.")
-        return []  # Return an empty list or take some recovery action if needed
+        # Create an empty JSON file if it doesn't exist
+        create_empty_data_file(data_file)
+        return []
+
+def create_empty_data_file(data_file):
+    # Create a basic empty structure if the file doesn't exist
+    empty_data = []
+    with open(data_file, "w", encoding="utf-8") as f:
+        json.dump(empty_data, f, indent=4)
+    logging.info(f"Created empty {data_file}")
 
 # Load data
 data = load_data()
-
-# Optional: Print the data to verify that it's being loaded correctly
-if data:
-    print("Data loaded successfully")
-else:
-    print("No data found or there was an error loading data.")
 
 # Language selection keyboard function
 def create_language_keyboard():
