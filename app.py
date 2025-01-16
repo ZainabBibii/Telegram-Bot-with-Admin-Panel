@@ -1,4 +1,6 @@
 from flask import Flask, jsonify
+import json
+import os
 
 app = Flask(__name__)
 
@@ -13,3 +15,7 @@ def check_data():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+if __name__ == "__main__":
+    app.run(debug=False, host="0.0.0.0", port=int(os.getenv("PORT", 5000)))
+
