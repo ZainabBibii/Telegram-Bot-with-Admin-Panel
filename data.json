@@ -25,28 +25,13 @@
         "subcategoryScript": "math learning resources"
     },
     {
-        "category": "Education",
-        "subcategory": "Science",
-        "subcategoryScript": "science experiment scripts"
-    },
-    {
-        "category": "Travel",
-        "subcategory": "Destinations",
-        "subcategoryScript": "travel destination guides"
-    },
-    {
-        "category": "Travel",
-        "subcategory": "Tips",
-        "subcategoryScript": "travel tips and advice"
-    },
-    {
         "category": "Entertainment",
         "subcategory": "Movies",
         "subcategoryScript": "movie scripts"
     },
     {
-        "category": "Entertainment",
-        "subcategory": "Music",
-        "subcategoryScript": "music tracks and playlists"
+        "category": "my",
+        "subcategory": "name",
+        "subcategoryScript": "zainab"
     }
 ]
